@@ -1,4 +1,4 @@
-# Welcome to the MIDAS Accounts wiki!
+# Welcome to the MIDAS Accounts Wiki!
 
 ## MIDAS Accounts
 

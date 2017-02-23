@@ -16,7 +16,7 @@ An overview of the protocol (defined by Auth0 in [https://auth0.com/docs/protoco
 
 2. Authenticate: Next, Auth0 redirects the user to the identity provider to authenticate the user. This step may be skipped if the user is already signed in with the provider.
 
-3. Code: If the user is authenticated, Auth0 will redirect to the URL provided as the `callbackURL` field in `auth0Login.html` ([http://localhost:9000/dev/callback](http://localhost:9000/dev/callback)) with `code` and `state` as query parameters.
+3. Code: If the user is authenticated, Auth0 will redirect to the URL provided as the `callbackURL` field in [auth0Login.html](https://github.com/midas-isg/midas-hub/blob/master/src/main/resources/templates/auth0Login.html) ([http://localhost:9000/dev/callback](http://localhost:9000/dev/callback)) with `code` and `state` as query parameters.
 
 4. Code: Then the `doGet` method of the configured servlet, `Auth0ServletCallback` (`com.auth0::auth0-servlet`), handles the redirection.
 

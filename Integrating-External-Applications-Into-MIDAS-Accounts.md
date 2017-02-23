@@ -2,7 +2,7 @@
 First, register the app with the MIDAS SSO Application Registration.
 
 ## AUTH0
-Next, integrate Auth0 authentication into the app.
+Next, integrate Auth0 authentication into the application so that it can fetch SSOData.
 
 Documentation for Auth0 is provided by [auth0.com](https://auth0.com/docs)
 
@@ -10,4 +10,58 @@ Documentation for Auth0 is provided by [auth0.com](https://auth0.com/docs)
 Have the application redirect to the deployed instance of MIDAS ACCOUNTS with the included appropriate parameters whenever authentication is required.
 
 ## Handle Callback and Authentication
-After a user is successfully authenticated MIDAS ACCOUNTS will direct the browser back to the specified callback URL of the application. The application must then handle the authentication by storing and checking the authentication token, permitted roles, and client ID returned by auth0.
+After a user is successfully authenticated MIDAS ACCOUNTS will direct the browser back to the specified callback URL of the application. The application must then handle the authentication by retrieving and processing the SSOData provided by Auth0.
+
+For example:
+
+        (function() {
+            var auth0 = new Auth0({
+                domain: '@aid.domain',
+                clientID: '@aid.clientId',
+                callbackURL: '@callbackUrl'
+            });
+
+            auth0.getSSOData(function (err, data) {
+                var loggedInUserId = '@userId';
+
+                if(data && data.sso === true) {
+                    console.log('SSO: an Auth0 SSO session already exists');
+
+                    if(loggedInUserId !== data.lastUsedUserID) {
+                        console.log("SSO Session but NOT locally authenticated ");
+
+                        auth0.login({
+                            // state: '$ {state}',
+                            scope: 'openid name email picture'
+                        },
+                        function (err) {
+                            console.error('Error logging in: ' + err);
+                        });
+                    }
+                    else {
+                        console.log("SSO Session and locally authenticated ");
+
+                        window.location = CONTEXT;
+                    }
+                }
+                else if(loggedInUserId) {
+                    console.log("NO SSO Session but locally authenticated -> log them out locally");
+
+                    window.location = CONTEXT + '/logout';
+                }
+                else {
+                    console.log("NO SSO Session and NOT locally authenticated ");
+
+                    var title = "Apollo LS",
+                        message = "Please login to use the services",
+                        hash = window.location.hash.substr(1);
+
+                    if(hash.match('^logout')) {
+                        message = "Logged out successfully.";
+                    }
+
+                    window.location = '@aid.hubWsUrl/sso?returnToUrl='
+                            + encodeURIComponent(window.location) + '&title=' + title + '&message=' + message;
+                }
+            });
+        })();

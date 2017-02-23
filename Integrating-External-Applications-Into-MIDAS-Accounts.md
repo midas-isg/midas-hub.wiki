@@ -14,6 +14,8 @@ After a user is successfully authenticated MIDAS ACCOUNTS will direct the browse
 
 For example:
 
+    <script src="https://cdn.auth0.com/w2/auth0-6.8.js"></script>
+    <script type="text/javascript">
         (function() {
             var auth0 = new Auth0({
                 domain: '@aid.domain',
@@ -65,3 +67,4 @@ For example:
                 }
             });
         })();
+    </script>

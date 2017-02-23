@@ -1,15 +1,15 @@
-## Midas SSO Application Registration
+## 1. Midas SSO Application Registration
 First, register the application with the [MIDAS SSO Application Registration Form](https://docs.google.com/forms/d/e/1FAIpQLScz9GcXNQ8bBLiQ9WQMyXdXdGCcb1iIyd8phdXz4POPOL2LCQ/viewform?c=0&w=1).
 
-## Auth0 Integration
+## 2. Auth0 Integration
 Next, integrate Auth0 into the application so it can fetch `SSOData`.
 
 Documentation for Auth0 is provided by [auth0.com](https://auth0.com/docs)
 
-## Redirect to MIDAS Accounts
+## 3. Redirect to MIDAS Accounts
 Have the application redirect to the deployed instance of MIDAS Accounts with the included appropriate parameters whenever authentication is required.
 
-## Handle Callback and Authentication
+## 4. Handle Callback and Authentication
 After a user is successfully authenticated MIDAS Accounts will direct the browser back to the specified callback URL of the application. The application must then handle the authentication by retrieving and processing the `SSOData` provided by Auth0.
 
 Example using [Auth0 version 6.8](https://cdn.auth0.com/w2/auth0-6.8.js):

@@ -18,7 +18,7 @@ The overview of the protocol (defined by Auth0 in [https://auth0.com/docs/protoc
 
 3. Code: If the user is authenticated, Auth0 will redirect to the URL provided as the `callbackURL` field in `auth0Login.html` ([http://localhost:9000/dev/callback](http://localhost:9000/dev/callback)) with `code` and `state` as query parameters.
 
-4. Code: The `doGet` method of the configured servlet, `Auth0ServletCallback` (`com.auth0::auth0-servlet`), handles the redirection.
+4. Code: Then the `doGet` method of the configured servlet, `Auth0ServletCallback` (`com.auth0::auth0-servlet`), handles the redirection.
 
 5. Get Access Token: The method fetches the token and the user profile from Auth0 and stores them into the HTTP Session. The browser will be redirected to the configured URL ([http://localhost:9000/dev/auth0](http://localhost:9000/dev/auth0)) by the `redirectCallback` Bean handled by method `processAuth0Login` of class `Auth0LoginController`. The method saves the user profile as `Auth0User`. This `Auth0User` is used as ModelAttribute in other Controllers. Finally, it redirects to [http://localhost:9000/dev/terms](http://localhost:9000/dev/terms).
 

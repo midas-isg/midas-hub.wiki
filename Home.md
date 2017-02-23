@@ -30,7 +30,7 @@ The overview of the protocol (defined by Auth0 in [https://auth0.com/docs/protoc
 
 `$ git clone https://github.com/midas-isg/midas-hub`
 
-**Running application**
+**Running the application**
 
 Run Application.main just as a Java application.
 

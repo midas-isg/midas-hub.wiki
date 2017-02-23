@@ -10,7 +10,7 @@ Documentation for Auth0 is provided by [auth0.com](https://auth0.com/docs) and [
 Have the application redirect to a deployed instance of MIDAS Accounts with the URL parameters, `returnToUrl`, `title`, and `message`, whenever authentication is required.
 
 ## 4. Handle Callback and Authentication
-After a user is successfully authenticated MIDAS Accounts will direct the browser back to the specified callback URL of the application. The application must then handle the authentication by retrieving and processing the `SSOData` provided by Auth0.
+After a user is successfully authenticated MIDAS Accounts will direct the browser back to the specified callback URL of the application. The application must then handle the authentication by retrieving and processing the `SSOData` provided by Auth0 (version 6.8 uses `getSSOData`).
 
 ### Example using [Auth0 version 6.8](https://cdn.auth0.com/w2/auth0-6.8.js):
 

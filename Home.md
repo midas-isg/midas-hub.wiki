@@ -4,24 +4,13 @@
 
 This project is the centralized web services that can be used by other MIDAS-Network applications. It is a Java web application based on Spring Boot, Spring Security, Thymeleaf, Maven, and use Auth0 (http://auth0.com).
 
-## Instructions
-
-### Development
-
-**Downloading source code**
-
-$ git clone https://github.com/midas-isg/midas-hub
-Run application
-
-Run Application.main just as a Java application.
-
-**Current implementation**
+## Current implementation
 
 The overview of the protocol defined by Auth0 in https://auth0.com/docs/protocols#oauth-server-side is shown in the below picture:
 
 ![Midas Accounts Overview](https://camo.githubusercontent.com/e7de1a64b8c89476188f02c63f0a94e41bd04e2d/68747470733a2f2f646f63732e676f6f676c652e636f6d2f64726177696e67732f642f31525a594b78624f354c4d336642684c386873352d776566556b774467506f2d6c4f756f48574264633052492f7075623f773d37393326683d343337)
 
-Here is how current implementation according to the above picture (assuming deploying the app with /dev as context and 9000 as port):
+Here is how current implementation according to the above picture (assuming deploying the app with `/dev` as context and 9000 as port):
 
 1. authorize: The Auth0 lock.js (https://github.com/auth0/lock) in auth0Login.html prompts user to sign in. After the user chooses identity provider (e.g. Google, Facebook), the lock.js sends authorize request to Auth0.
 
@@ -33,12 +22,24 @@ Here is how current implementation according to the above picture (assuming depl
 
 5. Get Access Token: The method fetches token and user profile from Auth0 and stores them into the HTTP Session. Eventually, the browser gets redirected to the configured URL (http://localhost:9000/dev/auth0) by the redirectCallback Bean handled by method processAuth0Login of class Auth0LoginController. The method saves user profile as Auth0User. This Auth0User is used as ModelAttribute in other Controllers. Finally, it redirects to http://localhost:9000/dev/terms.
 
+## Instructions
+
+### Development
+
+**Downloading source code**
+
+`$ git clone https://github.com/midas-isg/midas-hub`
+
+**Running application**
+
+Run Application.main just as a Java application.
+
 ## Deployment
 
 ### Start
 
 Download source code, See Downloading Source code.
-Run ./start.sh.
+Run `./start.sh`.
 If this is first run, it will fail because the previous step force you to override properties.
 Edit config/application.properties file to match auth0.com and your application settings.
-Run ./start.sh again.
+Run `./start.sh` again.

@@ -12,7 +12,7 @@ An overview of the protocol (defined by Auth0 in [https://auth0.com/docs/protoco
 
 (For this example the app will be deployed with `/dev` as context and 9000 as port)
 
-1. Authorize: The Auth0 script, `lock.js` ([https://github.com/auth0/lock](https://github.com/auth0/lock)), in [auth0Login.html](https://github.com/midas-isg/midas-hub/blob/master/src/main/resources/templates/auth0Login.html) prompts the user to sign in. After the user chooses an identity provider (e.g. Google, Facebook), `lock.js` sends an authorization request to Auth0.
+1. Authorize: The Auth0 script ([lock.js](https://github.com/auth0/lock)) in [auth0Login.html](https://github.com/midas-isg/midas-hub/blob/master/src/main/resources/templates/auth0Login.html) prompts the user to sign in. After the user chooses an identity provider (e.g. Google, Facebook), [lock.js](https://github.com/auth0/lock) sends an authorization request to Auth0.
 
 2. Authenticate: Next, Auth0 redirects the user to the identity provider to authenticate the user. This step may be skipped if the user is already signed in with the provider.
 

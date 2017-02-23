@@ -7,7 +7,7 @@ Next, integrate Auth0 into the application so it can fetch `SSOData`.
 Documentation for Auth0 is provided by [auth0.com](https://auth0.com/docs) and [an example can be found below](https://github.com/midas-isg/midas-hub/wiki/Integrating-External-Applications-Into-MIDAS-Accounts#example-using-auth0-version-68)
 
 ## 3. Redirect to MIDAS Accounts
-Have the application redirect to the deployed instance of MIDAS Accounts with the included appropriate parameters whenever authentication is required.
+Have the application redirect to the deployed instance of MIDAS Accounts with the included URL parameters, `returnToUrl`, `title`, `message`, whenever authentication is required.
 
 ## 4. Handle Callback and Authentication
 After a user is successfully authenticated MIDAS Accounts will direct the browser back to the specified callback URL of the application. The application must then handle the authentication by retrieving and processing the `SSOData` provided by Auth0.

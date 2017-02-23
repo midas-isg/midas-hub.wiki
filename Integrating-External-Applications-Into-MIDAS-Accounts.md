@@ -12,7 +12,7 @@ Have the application redirect to the deployed instance of MIDAS Accounts with th
 ## 4. Handle Callback and Authentication
 After a user is successfully authenticated MIDAS Accounts will direct the browser back to the specified callback URL of the application. The application must then handle the authentication by retrieving and processing the `SSOData` provided by Auth0.
 
-Example using [Auth0 version 6.8](https://cdn.auth0.com/w2/auth0-6.8.js):
+### Example using [Auth0 version 6.8](https://cdn.auth0.com/w2/auth0-6.8.js):
 
     <script src="https://cdn.auth0.com/w2/auth0-6.8.js"></script>
     <script type="text/javascript">

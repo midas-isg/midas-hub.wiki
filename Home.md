@@ -19,7 +19,7 @@ Run Application.main just as a Java application.
 
 The overview of the protocol defined by Auth0 in https://auth0.com/docs/protocols#oauth-server-side is shown in the below picture:
 
-alt tag
+![Midas Accounts Overview](https://camo.githubusercontent.com/e7de1a64b8c89476188f02c63f0a94e41bd04e2d/68747470733a2f2f646f63732e676f6f676c652e636f6d2f64726177696e67732f642f31525a594b78624f354c4d336642684c386873352d776566556b774467506f2d6c4f756f48574264633052492f7075623f773d37393326683d343337)
 
 Here is how current implementation according to the above picture (assuming deploying the app with /dev as context and 9000 as port):
 

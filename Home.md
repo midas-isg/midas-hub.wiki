@@ -10,17 +10,17 @@ The overview of the protocol (defined by Auth0 in [https://auth0.com/docs/protoc
 
 ![Midas Accounts Overview](https://camo.githubusercontent.com/e7de1a64b8c89476188f02c63f0a94e41bd04e2d/68747470733a2f2f646f63732e676f6f676c652e636f6d2f64726177696e67732f642f31525a594b78624f354c4d336642684c386873352d776566556b774467506f2d6c4f756f48574264633052492f7075623f773d37393326683d343337)
 
-Here is an explanation (for this example the app will be deployed with `/dev` as context and 9000 as port):
+(For this example the app will be deployed with `/dev` as context and 9000 as port)
 
-1. Authorize: The Auth0 lock.js ([https://github.com/auth0/lock](https://github.com/auth0/lock)) in auth0Login.html prompts the user to sign in. After the user chooses an identity provider (e.g. Google, Facebook), lock.js sends an authorization request to Auth0.
+1. Authorize: The Auth0 script, `lock.js` ([https://github.com/auth0/lock](https://github.com/auth0/lock)), in `auth0Login.html` prompts the user to sign in. After the user chooses an identity provider (e.g. Google, Facebook), `lock.js` sends an authorization request to Auth0.
 
 2. Authenticate: Next, Auth0 redirects the user to the identity provider to authenticate the user. This step may be skipped if the user is already signed in with the provider.
 
-3. Code: If the user is authenticated, Auth0 will redirect to the URL provided as the callbackURL field in auth0Login.html ([http://localhost:9000/dev/callback](http://localhost:9000/dev/callback)) with code and state as query parameters.
+3. Code: If the user is authenticated, Auth0 will redirect to the URL provided as the `callbackURL` field in `auth0Login.html` ([http://localhost:9000/dev/callback](http://localhost:9000/dev/callback)) with `code` and `state` as query parameters.
 
-4. Code: The `doGet` method of the configured Servlet Auth0ServletCallback (`com.auth0::auth0-servlet`) handles the redirection.
+4. Code: The `doGet` method of the configured servlet, `Auth0ServletCallback` (`com.auth0::auth0-servlet`), handles the redirection.
 
-5. Get Access Token: The method fetches the token and the user profile from Auth0 and stores them into the HTTP Session. The browser will be redirected to the configured URL ([http://localhost:9000/dev/auth0](http://localhost:9000/dev/auth0)) by the redirectCallback Bean handled by method processAuth0Login of class Auth0LoginController. The method saves the user profile as Auth0User. This Auth0User is used as ModelAttribute in other Controllers. Finally, it redirects to [http://localhost:9000/dev/terms](http://localhost:9000/dev/terms).
+5. Get Access Token: The method fetches the token and the user profile from Auth0 and stores them into the HTTP Session. The browser will be redirected to the configured URL ([http://localhost:9000/dev/auth0](http://localhost:9000/dev/auth0)) by the `redirectCallback` Bean handled by method `processAuth0Login` of class `Auth0LoginController`. The method saves the user profile as `Auth0User`. This `Auth0User` is used as ModelAttribute in other Controllers. Finally, it redirects to [http://localhost:9000/dev/terms](http://localhost:9000/dev/terms).
 
 ## Instructions
 

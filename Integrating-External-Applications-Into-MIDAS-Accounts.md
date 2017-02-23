@@ -4,7 +4,7 @@ First, register the application with the [MIDAS SSO Application Registration For
 ## 2. Auth0 Integration
 Next, integrate Auth0 into the application so it can fetch `SSOData`.
 
-Documentation for Auth0 is provided by [auth0.com](https://auth0.com/docs) and [an example can be found below](https://github.com/midas-isg/midas-hub/wiki/Integrating-External-Applications-Into-MIDAS-Accounts#example-using-auth0-version-68)
+Documentation for Auth0 is provided by [auth0.com](https://auth0.com/docs) and [a JavaScript example can be found below](https://github.com/midas-isg/midas-hub/wiki/Integrating-External-Applications-Into-MIDAS-Accounts#example-using-auth0-version-68)
 
 ## 3. Redirect to MIDAS Accounts
 Have the application redirect to a deployed instance of MIDAS Accounts with the URL parameters, `returnToUrl`, `title`, and `message`, whenever authentication is required.
@@ -12,7 +12,7 @@ Have the application redirect to a deployed instance of MIDAS Accounts with the 
 ## 4. Handle Callback and Authentication
 After a user is successfully authenticated MIDAS Accounts will direct the browser back to the specified callback URL of the application. The application must then handle the authentication by retrieving and processing the `SSOData` provided by Auth0 (version 6.8 uses `getSSOData`).
 
-### Example using [Auth0 version 6.8](https://cdn.auth0.com/w2/auth0-6.8.js):
+### JavaScript example using [Auth0 version 6.8](https://cdn.auth0.com/w2/auth0-6.8.js):
 
     <script src="https://cdn.auth0.com/w2/auth0-6.8.js"></script>
     <script type="text/javascript">

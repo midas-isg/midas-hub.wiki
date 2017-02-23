@@ -2,7 +2,7 @@
 First, register the application with the [MIDAS SSO Application Registration](https://docs.google.com/forms/d/e/1FAIpQLScz9GcXNQ8bBLiQ9WQMyXdXdGCcb1iIyd8phdXz4POPOL2LCQ/viewform?c=0&w=1).
 
 ## AUTH0
-Next, integrate Auth0 authentication into the application so that it can fetch SSOData.
+Next, integrate Auth0 authentication into the application so it can fetch SSOData.
 
 Documentation for Auth0 is provided by [auth0.com](https://auth0.com/docs)
 

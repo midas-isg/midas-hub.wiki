@@ -4,7 +4,7 @@ First, register the application with the [MIDAS SSO Application Registration For
 ## 2. Auth0 Integration
 Next, integrate Auth0 into the application so it can fetch `SSOData`.
 
-Documentation for Auth0 is provided by [auth0.com](https://auth0.com/docs)
+Documentation for Auth0 is provided by [auth0.com](https://auth0.com/docs) and [an example can be found below](https://github.com/midas-isg/midas-hub/wiki/Integrating-External-Applications-Into-MIDAS-Accounts#example-using-auth0-version-68)
 
 ## 3. Redirect to MIDAS Accounts
 Have the application redirect to the deployed instance of MIDAS Accounts with the included appropriate parameters whenever authentication is required.

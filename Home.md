@@ -38,8 +38,8 @@ Run `Application.main` just as a Java application.
 
 ### Start
 
-Download source code, See Downloading Source code.
+Download the source code (see Downloading source code).
 Run `./start.sh`.
-If this is first run, it will fail because the previous step force you to override properties.
-Edit config/application.properties file to match auth0.com and your application settings.
+If this is first run, it _will_ fail because the previous step forces you to override the application properties.
+Edit the `config/application.properties` file to match auth0.com and your application settings.
 Run `./start.sh` again.

@@ -38,11 +38,10 @@ Run `Application.main` just as a Java application.
 
 ### Start
 
-Download the source code (see [Downloading source code](https://github.com/midas-isg/midas-hub/wiki#downloading-source-code)).
+1. Download the source code (see [Downloading source code](https://github.com/midas-isg/midas-hub/wiki#downloading-source-code)).
 
-Run `./start.sh`.
+2. Run `./start.sh`.
+(If this is the first run, it _will_ fail because the previous step forces you to override the application properties, so
+edit the `config/application.properties` file to match auth0.com and your application settings.)
 
-If this is first run, it _will_ fail because the previous step forces you to override the application properties, so
-edit the `config/application.properties` file to match auth0.com and your application settings.
-
-Run `./start.sh` again.
+3. Run `./start.sh` again.

@@ -26,7 +26,7 @@ An overview of the protocol (defined by Auth0 in [https://auth0.com/docs/protoco
 
 ### Development
 
-**Downloading source code**
+#### Downloading source code
 
 `$ git clone https://github.com/midas-isg/midas-hub`
 

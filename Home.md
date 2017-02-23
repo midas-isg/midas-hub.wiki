@@ -26,7 +26,7 @@ An overview of the protocol (defined by Auth0 in [https://auth0.com/docs/protoco
 
 ### Development
 
-#### Downloading Source Code
+#### Downloading source code
 
 `$ git clone https://github.com/midas-isg/midas-hub`
 
@@ -38,8 +38,11 @@ Run `Application.main` just as a Java application.
 
 ### Start
 
-Download the source code (see [Downloading Source Code](https://github.com/midas-isg/midas-hub/wiki#downloading-source-code)).
+Download the source code (see [Downloading source code](https://github.com/midas-isg/midas-hub/wiki#downloading-source-code)).
+
 Run `./start.sh`.
-If this is first run, it _will_ fail because the previous step forces you to override the application properties.
-Edit the `config/application.properties` file to match auth0.com and your application settings.
+
+If this is first run, it _will_ fail because the previous step forces you to override the application properties, so
+edit the `config/application.properties` file to match auth0.com and your application settings.
+
 Run `./start.sh` again.

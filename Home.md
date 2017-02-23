@@ -32,7 +32,7 @@ An overview of the protocol (defined by Auth0 in [https://auth0.com/docs/protoco
 
 **Running the application**
 
-Run Application.main just as a Java application.
+Run `Application.main` just as a Java application.
 
 ## Deployment
 
